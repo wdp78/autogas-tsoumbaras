@@ -4,7 +4,7 @@
 
 backend:
   name: github
-  repo: OWNER/REPO            # ← to be replaced with the GitHub repository (e.g. mantoniou/autogas-tsoumbaras)
+  repo: wdp78/autogas-tsoumbaras
   branch: main
   base_url: https://autogas-tsoumbaras.vercel.app   # where /api/auth lives (change when the domain moves)
   auth_endpoint: api/auth/
