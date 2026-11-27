@@ -1,0 +1,19 @@
+{
+  "name": "autogas-tsoumbaras-site",
+  "private": true,
+  "type": "module",
+  "description": "AutoGas Tsoumbaras — static site + Decap CMS",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/dev.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "marked": "16.4.1",
+    "sharp": "0.34.4",
+    "yaml": "2.8.1"
+  },
+  "devDependencies": {
+    "decap-server": "3.3.1"
+  }
+}

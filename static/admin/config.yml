@@ -1,0 +1,381 @@
+# Decap CMS — AutoGas Tsoumbaras
+# Locally (npm run dev) the CMS writes straight to the files in ./content.
+# For the live site, set the backend below (e.g. GitHub + Netlify/Cloudflare Pages) — see README.md.
+
+backend:
+  name: github
+  repo: OWNER/REPO            # ← to be replaced with the GitHub repository (e.g. mantoniou/autogas-tsoumbaras)
+  branch: main
+  base_url: https://autogas-tsoumbaras.vercel.app   # where /api/auth lives (change when the domain moves)
+  auth_endpoint: api/auth/
+  commit_messages:
+    create: "CMS: νέο {{collection}} «{{slug}}»"
+    update: "CMS: ενημέρωση {{collection}} «{{slug}}»"
+    delete: "CMS: διαγραφή {{collection}} «{{slug}}»"
+    uploadMedia: "CMS: ανέβασμα {{path}}"
+    deleteMedia: "CMS: διαγραφή {{path}}"
+local_backend: true
+
+locale: gr
+site_url: https://autogastsoumbaras.gr
+display_url: https://autogastsoumbaras.gr
+
+media_folder: static/uploads
+public_folder: /uploads
+
+slug:
+  encoding: unicode
+  clean_accents: false
+  sanitize_replacement: "-"
+
+# Shared field groups are defined once with YAML anchors (&name) and reused (*name).
+collections:
+  # =====================================================
+  - name: settings
+    label: ⚙️ Στοιχεία επιχείρησης
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Στοιχεία επικοινωνίας, ωράριο & αριθμοί
+        file: content/settings/site.json
+        fields:
+          - { label: Όνομα (λογότυπο / τίτλοι), name: name, widget: string }
+          - { label: Επωνυμία (footer, Google), name: legal, widget: string }
+          - { label: Σύντομη περιγραφή, name: tagline, widget: string }
+          - { label: Τηλέφωνο, name: phone, widget: string, hint: "Όπως θα εμφανίζεται, π.χ. +30 211 423 6058" }
+          - { label: E-mail, name: email, widget: string }
+          - label: Διεύθυνση
+            name: address
+            widget: object
+            fields:
+              - { label: Οδός & αριθμός, name: street, widget: string }
+              - { label: Περιοχή, name: area, widget: string }
+              - { label: Τ.Κ., name: zip, widget: string }
+              - { label: Πόλη, name: city, widget: string }
+          - label: Ωράριο ανά ημέρα
+            name: hours
+            widget: list
+            allow_add: false
+            summary: "{{fields.day}}: {{fields.open}}–{{fields.close}}"
+            fields:
+              - { label: Ημέρα, name: day, widget: string }
+              - { label: Κλειστά, name: closed, widget: boolean, default: false, required: false }
+              - { label: Ανοίγει (ΩΩ:ΛΛ), name: open, widget: string, required: false, pattern: ['^([01]\d|2[0-3]):[0-5]\d$|^$', "Μορφή ΩΩ:ΛΛ, π.χ. 08:00"] }
+              - { label: Κλείνει (ΩΩ:ΛΛ), name: close, widget: string, required: false, pattern: ['^([01]\d|2[0-3]):[0-5]\d$|^$', "Μορφή ΩΩ:ΛΛ, π.χ. 17:00"] }
+          - { label: Ωράριο (σύντομη μορφή για header/footer), name: hoursLabel, widget: string }
+          - { label: Σημείωση ωραρίου, name: hoursNote, widget: string, required: false }
+          - { label: Κείμενο footer, name: footerText, widget: text }
+          - { label: Εικόνα κοινοποίησης (Facebook/Viber), name: ogImage, widget: image }
+          - { label: Μάρκες συστημάτων LPG (κυλιόμενη μπάρα), name: brands, widget: list, field: { label: Μάρκα, name: brand, widget: string } }
+          - label: Αριθμοί (25+, 4K+ …)
+            name: stats
+            widget: list
+            summary: "{{fields.value}}{{fields.suffix}} · {{fields.label}}"
+            fields:
+              - { label: Αριθμός, name: value, widget: number, value_type: int }
+              - { label: Σύμβολο μετά τον αριθμό, name: suffix, widget: string, required: false, hint: "π.χ. + ή %" }
+              - { label: Περιγραφή, name: label, widget: string }
+              - { label: Σύντομη γραφή χιλιάδων (4000 → 4K), name: short, widget: boolean, default: false, required: false }
+
+  # =====================================================
+  - name: pages
+    label: 📄 Σελίδες
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Αρχική σελίδα
+        file: content/pages/home.json
+        fields:
+          - &seoTitle { label: "SEO · Τίτλος (Google)", name: seoTitle, widget: string, hint: "Ιδανικά έως 60 χαρακτήρες." }
+          - &seoDesc { label: "SEO · Περιγραφή (Google)", name: seoDescription, widget: text, hint: "Ιδανικά 120–160 χαρακτήρες." }
+          - { label: Δευτερόλεπτα ανά διαφάνεια, name: slideSeconds, widget: number, value_type: int, min: 3, max: 20, default: 7 }
+          - label: Διαφάνειες hero (εναλλασσόμενες οθόνες)
+            name: heroSlides
+            widget: list
+            collapsed: true
+            summary: "{{fields.tab}}"
+            fields:
+              - { label: Όνομα καρτέλας, name: tab, widget: string }
+              - { label: Μικρή ετικέτα, name: eyebrow, widget: string }
+              - { label: Μεγάλος τίτλος, name: title, widget: text, hint: "Κάθε γραμμή ξεχωριστή. Γράψτε `**λέξη**` για κόκκινο χρώμα." }
+              - { label: Κείμενο, name: lead, widget: text }
+              - { label: Φωτογραφία, name: image, widget: image }
+              - { label: Ασπρόμαυρη, name: grayscale, widget: boolean, default: false, required: false }
+              - { label: Εστίαση φωτογραφίας, name: focus, widget: string, required: false, hint: "Οριζόντια% κάθετη%, π.χ. 30% 30% (για να μην κόβεται το σημαντικό σημείο)" }
+              - label: Κύριο κουμπί (κόκκινο)
+                name: cta
+                widget: object
+                fields: &link
+                  - { label: Κείμενο κουμπιού, name: label, widget: string, required: false }
+                  - { label: Σύνδεσμος, name: link, widget: string, required: false, hint: "π.χ. /contacts/#booking ή /car-services/allagi-dexamenis-lpg/" }
+              - { label: Δεύτερο κουμπί, name: cta2, widget: object, fields: *link }
+              - label: Νούμερα κάτω από τα κουμπιά
+                name: chips
+                widget: list
+                collapsed: true
+                summary: "{{fields.value}} · {{fields.label}}"
+                fields:
+                  - { label: Τιμή, name: value, widget: string }
+                  - { label: Περιγραφή, name: label, widget: string }
+          - label: Ενότητα «Ποιοι είμαστε»
+            name: intro
+            widget: object
+            fields:
+              - { label: Ετικέτα, name: eyebrow, widget: string }
+              - { label: Τίτλος, name: title, widget: text }
+              - { label: Εισαγωγή, name: lead, widget: text }
+              - { label: Κείμενο, name: text, widget: text }
+              - { label: Σημεία με ✓, name: bullets, widget: list, field: { label: Σημείο, name: bullet, widget: string } }
+              - { label: Φωτογραφία, name: image, widget: image }
+              - { label: Σήμα πάνω στη φωτογραφία, name: badge, widget: string, required: false }
+          - label: Ενότητα «Υπηρεσίες»
+            name: servicesSection
+            widget: object
+            fields:
+              - { label: Ετικέτα, name: eyebrow, widget: string }
+              - { label: Τίτλος, name: title, widget: text }
+              - { label: Κείμενο, name: text, widget: text }
+          - label: Υπολογιστής οικονομίας LPG
+            name: calculator
+            widget: object
+            fields:
+              - { label: Ετικέτα, name: eyebrow, widget: string }
+              - { label: Τίτλος, name: title, widget: text }
+              - { label: Κείμενο, name: text, widget: text }
+              - { label: Σημείωση, name: note, widget: text }
+              - { label: "Αρχική τιμή: χιλιόμετρα/μήνα", name: kmPerMonth, widget: number, value_type: int }
+              - { label: "Αρχική τιμή: κατανάλωση (l/100km)", name: consumption, widget: number, value_type: float, step: 0.5 }
+              - { label: "Τιμή βενζίνης (€/l)", name: petrolPrice, widget: number, value_type: float, step: 0.01 }
+              - { label: "Τιμή υγραερίου (€/l)", name: lpgPrice, widget: number, value_type: float, step: 0.01 }
+              - { label: "Ενδεικτικό κόστος εγκατάστασης (€)", name: installCost, widget: number, value_type: int }
+          - label: Ενότητα «Αλλαγή δεξαμενής»
+            name: tank
+            widget: object
+            fields:
+              - { label: Ετικέτα, name: eyebrow, widget: string }
+              - { label: Τίτλος, name: title, widget: text, hint: "`**λέξη**` = κόκκινο" }
+              - { label: Κείμενο, name: lead, widget: text }
+              - { label: Βήματα, name: steps, widget: list, summary: "{{fields.title}}", fields: [{ label: Τίτλος, name: title, widget: string }, { label: Περιγραφή, name: text, widget: string }] }
+              - { label: Φωτογραφία, name: image, widget: image }
+              - { label: Κουμπί, name: button, widget: object, fields: *link }
+          - label: Ενότητα «Γιατί εμάς»
+            name: why
+            widget: object
+            hint: Τα 3 πλεονεκτήματα ορίζονται στη σελίδα «Το συνεργείο».
+            fields:
+              - { label: Ετικέτα, name: eyebrow, widget: string }
+              - { label: Τίτλος, name: title, widget: text }
+              - { label: Φωτογραφία, name: image, widget: image }
+              - { label: Λεζάντα φωτογραφίας, name: caption, widget: string }
+          - { label: Τίτλος ενότητας κριτικών, name: testimonialsTitle, widget: string }
+          - label: Ενότητα συχνών ερωτήσεων
+            name: faq
+            widget: object
+            fields:
+              - { label: Ετικέτα, name: eyebrow, widget: string }
+              - { label: Τίτλος, name: title, widget: text }
+              - { label: Πόσες ερωτήσεις να εμφανίζονται, name: count, widget: number, value_type: int, min: 1, max: 20 }
+
+      - name: about
+        label: Το συνεργείο (Σχετικά)
+        file: content/pages/about.json
+        fields:
+          - *seoTitle
+          - *seoDesc
+          - &hero
+            label: Κεντρική εικόνα σελίδας (hero)
+            name: hero
+            widget: object
+            fields:
+              - { label: Μικρή ετικέτα, name: eyebrow, widget: string, required: false }
+              - { label: Τίτλος, name: title, widget: text, hint: "Νέα γραμμή = αλλαγή γραμμής. Γράψτε `**λέξη**` για κόκκινο χρώμα." }
+              - { label: Υπότιτλος, name: lead, widget: text, required: false }
+              - { label: Φωτογραφία, name: image, widget: image }
+              - { label: Ασπρόμαυρη φωτογραφία, name: grayscale, widget: boolean, default: true, required: false }
+          - label: Εισαγωγή
+            name: intro
+            widget: object
+            fields:
+              - { label: Ετικέτα, name: eyebrow, widget: string }
+              - { label: Τίτλος, name: title, widget: text }
+              - { label: Εισαγωγή, name: lead, widget: text }
+              - { label: Κείμενο, name: text, widget: text }
+              - { label: Φωτογραφία, name: image, widget: image }
+          - { label: Αποστολή, name: mission, widget: text }
+          - { label: Όραμα, name: vision, widget: text }
+          - { label: Αξίες, name: values, widget: list, summary: "{{fields.title}}", fields: [{ label: Τίτλος, name: title, widget: string }, { label: Κείμενο, name: text, widget: string }] }
+          - { label: Τίτλος πλεονεκτημάτων, name: advantagesTitle, widget: string }
+          - { label: Κείμενο πλεονεκτημάτων, name: advantagesText, widget: text }
+          - { label: Πλεονεκτήματα (τα 3 πρώτα εμφανίζονται και στην αρχική), name: advantages, widget: list, summary: "{{fields.title}}", fields: [{ label: Τίτλος, name: title, widget: string }, { label: Κείμενο, name: text, widget: text }] }
+          - { label: Τίτλος ομάδας, name: teamTitle, widget: string }
+          - { label: Κείμενο ομάδας, name: teamText, widget: text }
+          - label: Ομάδα
+            name: team
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.role}}"
+            fields:
+              - { label: Όνομα, name: name, widget: string }
+              - { label: Ρόλος, name: role, widget: string }
+              - { label: Φωτογραφία, name: image, widget: image }
+          - { label: Φωτογραφία συνεργείου (δίπλα στην ομάδα), name: teamImage, widget: image, required: false }
+          - { label: Τίτλος τελικού κουτιού (κόκκινο), name: ctaTitle, widget: string }
+
+      - name: services
+        label: Υπηρεσίες (σελίδα λίστας)
+        file: content/pages/services.json
+        fields:
+          - *seoTitle
+          - *seoDesc
+          - *hero
+          - { label: Τίτλος τελικού κουτιού (κόκκινο), name: ctaTitle, widget: string }
+
+      - name: our-work
+        label: Δουλειές μας (σελίδα λίστας)
+        file: content/pages/our-work.json
+        fields:
+          - *seoTitle
+          - *seoDesc
+          - *hero
+
+      - name: gallery
+        label: Gallery
+        file: content/pages/gallery.json
+        fields:
+          - *seoTitle
+          - *seoDesc
+          - *hero
+          - label: Κατηγορίες
+            name: categories
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Όνομα κατηγορίας, name: label, widget: string }
+              - { label: Κωδικός (λατινικά, χωρίς κενά), name: id, widget: string, pattern: ['^[a-z0-9-]+$', "Μόνο μικρά λατινικά, αριθμοί και -"] }
+          - label: Φωτογραφίες
+            name: items
+            widget: list
+            collapsed: true
+            summary: "{{fields.image}}"
+            fields:
+              - { label: Φωτογραφία, name: image, widget: image }
+              - { label: Λεζάντα (προαιρετικό), name: caption, widget: string, required: false }
+              - { label: Κωδικοί κατηγοριών, name: categories, widget: list, required: false, hint: "Γράψτε τους κωδικούς χωρισμένους με κόμμα, π.χ. egatastasi-lpg-ygraeriou, shop" }
+
+      - name: testimonials
+        label: Κριτικές
+        file: content/pages/testimonials.json
+        fields:
+          - *seoTitle
+          - *seoDesc
+          - *hero
+          - label: Κριτικές πελατών
+            name: items
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}} · {{fields.service}}"
+            fields:
+              - { label: Όνομα, name: name, widget: string }
+              - { label: Υπηρεσία, name: service, widget: string, required: false }
+              - { label: Αστέρια, name: rating, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { label: Κείμενο κριτικής, name: text, widget: text }
+
+      - name: faq
+        label: Συχνές ερωτήσεις
+        file: content/pages/faq.json
+        fields:
+          - *seoTitle
+          - *seoDesc
+          - *hero
+          - { label: Τίτλος στήλης, name: sideTitle, widget: text }
+          - label: Ερωτήσεις
+            name: items
+            widget: list
+            collapsed: true
+            summary: "{{fields.question}}"
+            fields:
+              - { label: Ερώτηση, name: question, widget: string }
+              - { label: Απάντηση, name: answer, widget: text }
+
+      - name: contact
+        label: Επικοινωνία
+        file: content/pages/contact.json
+        hint: Διεύθυνση, τηλέφωνο & ωράριο αλλάζουν στα «Στοιχεία επιχείρησης».
+        fields:
+          - *seoTitle
+          - *seoDesc
+          - *hero
+          - { label: Τίτλος φόρμας, name: formTitle, widget: string }
+          - { label: Σημείωση κάτω από τη φόρμα, name: formNote, widget: string }
+          - { label: Μήνυμα επιτυχίας αποστολής, name: successMessage, widget: text }
+
+      - name: cta
+        label: Κόκκινο κουτί «Κλείστε ραντεβού» (όλες οι σελίδες)
+        file: content/pages/cta.json
+        fields:
+          - { label: Ετικέτα, name: eyebrow, widget: string }
+          - { label: Τίτλος, name: title, widget: string }
+          - { label: Κείμενο, name: text, widget: text }
+
+      - name: privacy
+        label: Πολιτική απορρήτου
+        file: content/pages/privacy.md
+        fields:
+          - { label: Τίτλος, name: title, widget: string }
+          - { label: "SEO · Περιγραφή", name: seoDescription, widget: text }
+          - { label: Κείμενο, name: body, widget: markdown }
+
+  # =====================================================
+  - name: services
+    label: 🔧 Υπηρεσίες
+    label_singular: Υπηρεσία
+    folder: content/services
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}}"
+    editor: { preview: false }
+    fields:
+      - { label: Τίτλος (πλήρης), name: title, widget: string }
+      - { label: Σύντομος τίτλος, name: shortTitle, widget: string, hint: "Για breadcrumbs και μικρά σημεία." }
+      - { label: Σειρά εμφάνισης, name: order, widget: number, value_type: int, default: 10 }
+      - { label: Κατηγορία, name: group, widget: select, options: [{ label: "Υγραεριοκίνηση LPG", value: lpg }, { label: "Γενικό συνεργείο", value: mech }] }
+      - label: Εικονίδιο
+        name: icon
+        widget: select
+        options:
+          - { label: "🔥 Φλόγα (LPG)", value: flame }
+          - { label: "⏱ Μετρητής", value: gauge }
+          - { label: "🛢 Δεξαμενή", value: tank }
+          - { label: "🔧 Κλειδί", value: wrench }
+          - { label: "📟 Διάγνωση", value: scan }
+          - { label: "⭕ Δισκόφρενο", value: disc }
+          - { label: "❄️ Κλιματισμός", value: snow }
+      - { label: Φωτογραφία, name: image, widget: image }
+      - { label: Σύντομη περιγραφή (κάρτα), name: short, widget: text }
+      - { label: Υπότιτλος σελίδας, name: lead, widget: text }
+      - { label: "SEO · Περιγραφή (Google)", name: seoDescription, widget: text }
+      - { label: Πρόχειρο (να μην εμφανίζεται), name: draft, widget: boolean, default: false, required: false }
+      - { label: Κείμενο σελίδας, name: body, widget: markdown }
+
+  # =====================================================
+  - name: posts
+    label: 📰 Δουλειές μας (άρθρα)
+    label_singular: Άρθρο
+    folder: content/posts
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    sortable_fields: [date, title]
+    summary: "{{title}} · {{date | date('DD/MM/YYYY')}}"
+    editor: { preview: false }
+    fields:
+      - { label: Τίτλος, name: title, widget: string }
+      - { label: URL (προαιρετικό), name: slug, widget: string, required: false, hint: "Αφήστε κενό για αυτόματο από τον τίτλο." }
+      - { label: Ημερομηνία, name: date, widget: datetime }
+      - { label: Κεντρική φωτογραφία, name: image, widget: image }
+      - { label: Σύντομη περίληψη (κάρτα), name: excerpt, widget: text }
+      - { label: "SEO · Περιγραφή (Google)", name: seoDescription, widget: text, required: false }
+      - { label: Πρόχειρο (να μην εμφανίζεται), name: draft, widget: boolean, default: false, required: false }
+      - { label: Κείμενο, name: body, widget: markdown }

@@ -1,0 +1,198 @@
+{
+  "seoTitle": "Gallery – Φωτογραφίες από το συνεργείο | AutoGas Tsoumbaras",
+  "seoDescription": "Φωτογραφίες από εγκαταστάσεις υγραερίου, αλλαγές δεξαμενής, επισκευές και service στο συνεργείο AutoGas Tsoumbaras στην Ηλιούπολη.",
+  "hero": {
+    "eyebrow": "Gallery",
+    "title": "Η δουλειά μας\nσε εικόνες.",
+    "lead": "Ενδεικτικές φωτογραφίες από τις υπηρεσίες που προσφέρουμε στο συνεργείο μας στην Ηλιούπολη.",
+    "image": "/uploads/Slide03.jpg",
+    "grayscale": true
+  },
+  "categories": [
+    {
+      "id": "egatastasi-lpg-ygraeriou",
+      "label": "Εγκατάσταση υγραερίου"
+    },
+    {
+      "id": "dexameni",
+      "label": "Αλλαγή δεξαμενής"
+    },
+    {
+      "id": "pneumonas",
+      "label": "Αλλαγή πνεύμονα LPG"
+    },
+    {
+      "id": "episkeues-autokiniton",
+      "label": "Επισκευές"
+    },
+    {
+      "id": "car-maintenance",
+      "label": "Service & συντήρηση"
+    },
+    {
+      "id": "ac",
+      "label": "Service A/C"
+    },
+    {
+      "id": "shop",
+      "label": "Το συνεργείο"
+    }
+  ],
+  "items": [
+    {
+      "image": "/uploads/1782387529508.jpg",
+      "categories": [
+        "car-maintenance",
+        "pneumonas"
+      ]
+    },
+    {
+      "image": "/uploads/1782387744234.jpg",
+      "categories": [
+        "car-maintenance",
+        "ac"
+      ]
+    },
+    {
+      "image": "/uploads/1782387837730.jpg",
+      "categories": [
+        "car-maintenance",
+        "ac"
+      ]
+    },
+    {
+      "image": "/uploads/IMG-cda45be8cbc4651e51232a93b4583dbc-V-1.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou",
+        "episkeues-autokiniton"
+      ]
+    },
+    {
+      "image": "/uploads/20260625_120826-2.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou",
+        "episkeues-autokiniton"
+      ]
+    },
+    {
+      "image": "/uploads/IMG-c884fb485234e7ffd5ee8103d56ebb97-V-1.jpg",
+      "categories": [
+        "car-maintenance",
+        "egatastasi-lpg-ygraeriou",
+        "episkeues-autokiniton"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_101.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou",
+        "episkeues-autokiniton"
+      ]
+    },
+    {
+      "image": "/uploads/MVIMG_20260505_143159-1.jpg",
+      "categories": [
+        "car-maintenance",
+        "episkeues-autokiniton"
+      ]
+    },
+    {
+      "image": "/uploads/IMG_20260522_122025-1.jpg",
+      "categories": [
+        "car-maintenance",
+        "dexameni"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_161.jpg",
+      "categories": [
+        "car-maintenance"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_157.jpg",
+      "categories": [
+        "car-maintenance",
+        "episkeues-autokiniton"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_158.jpg",
+      "categories": [
+        "car-maintenance"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_150.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_151.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_152.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_153.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_154.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_155.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_156.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_157.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_158.jpg",
+      "categories": [
+        "egatastasi-lpg-ygraeriou"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_1.jpg",
+      "categories": [
+        "shop"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_26.jpg",
+      "categories": [
+        "shop"
+      ]
+    },
+    {
+      "image": "/uploads/autogas_tsoumbaras_27.jpg",
+      "categories": [
+        "shop"
+      ]
+    }
+  ]
+}

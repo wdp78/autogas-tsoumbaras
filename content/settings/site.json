@@ -1,0 +1,96 @@
+{
+  "name": "AutoGas Tsoumbaras",
+  "legal": "Auto Gas Tsoumbaras",
+  "tagline": "Συνεργείο αυτοκινήτων & υγραεριοκίνηση στην Ηλιούπολη",
+  "phone": "+30 211 423 6058",
+  "email": "autogas.tsoumbaras@gmail.com",
+  "address": {
+    "street": "Λεωφ. Πατριάρχου Γρηγορίου 10",
+    "area": "Αγία Μαρίνα, Ηλιούπολη",
+    "zip": "16345",
+    "city": "Ηλιούπολη"
+  },
+  "hours": [
+    {
+      "day": "Δευτέρα",
+      "closed": false,
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Τρίτη",
+      "closed": false,
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Τετάρτη",
+      "closed": false,
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Πέμπτη",
+      "closed": false,
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Παρασκευή",
+      "closed": false,
+      "open": "08:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Σάββατο",
+      "closed": true,
+      "open": "",
+      "close": ""
+    },
+    {
+      "day": "Κυριακή",
+      "closed": true,
+      "open": "",
+      "close": ""
+    }
+  ],
+  "hoursLabel": "Δευτέρα – Παρασκευή · 08:00 – 17:00",
+  "hoursNote": "Σάββατο & Κυριακή κλειστά",
+  "footerText": "Γενικό συνεργείο αυτοκινήτων με εξειδίκευση στην υγραεριοκίνηση. Εγκαταστάσεις LPG, service, αλλαγή δεξαμενής και μηχανολογικές εργασίες.",
+  "ogImage": "/uploads/Slide02.jpg",
+  "brands": [
+    "STAG",
+    "Landirenzo",
+    "Lovato",
+    "Zavoli",
+    "BRC",
+    "Europe Gas",
+    "Zanardi"
+  ],
+  "stats": [
+    {
+      "value": 25,
+      "suffix": "+",
+      "label": "Χρόνια εμπειρίας",
+      "short": false
+    },
+    {
+      "value": 4000,
+      "suffix": "+",
+      "label": "Ικανοποιημένοι πελάτες",
+      "short": true
+    },
+    {
+      "value": 3000,
+      "suffix": "+",
+      "label": "Εγκαταστάσεις υγραερίου",
+      "short": true
+    },
+    {
+      "value": 100,
+      "suffix": "%",
+      "label": "Εγγύηση εργασιών",
+      "short": false
+    }
+  ]
+}
