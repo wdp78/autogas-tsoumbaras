@@ -1,24 +1,14 @@
 {
   "seoTitle": "Συνεργείο Αυτοκινήτων & Εγκατάσταση LPG στην Ηλιούπολη | AutoGas Tsoumbaras",
   "seoDescription": "Το αξιόπιστο συνεργείο σας στην Ηλιούπολη. Από το γενικό σέρβις και τη διάγνωση, μέχρι την εξειδικευμένη τοποθέτηση υγραερίου και την προετοιμασία ΚΤΕΟ, φροντίζουμε το αυτοκίνητό σας σαν να ήταν δικό μας.",
-  "slideSeconds": 7,
+  "slideSeconds": 4,
   "heroSlides": [
     {
-      "tab": "AutoGas Tsoumbaras",
-      "eyebrow": "Γενικό συνεργείο · Υγραεριοκίνηση · Ηλιούπολη",
-      "title": "Υγραέριο.\nΜηχανική.\n**Ακρίβεια.**",
-      "lead": "Από το γενικό service και τη διάγνωση μέχρι την εξειδικευμένη τοποθέτηση υγραερίου και την προετοιμασία για ΚΤΕΟ — φροντίζουμε το αυτοκίνητό σας σαν να ήταν δικό μας.",
-      "image": "/uploads/Slide02.jpg",
-      "grayscale": false,
-      "focus": "30% 30%",
-      "cta": {
-        "label": "Κλείστε ραντεβού",
-        "link": "/contacts/#booking"
-      },
       "cta2": {
         "label": "Υπολογίστε την οικονομία σας",
         "link": "#calculator"
       },
+      "grayscale": false,
       "chips": [
         {
           "value": "έως 50%",
@@ -32,24 +22,24 @@
           "value": "25+",
           "label": "χρόνια εμπειρίας"
         }
-      ]
+      ],
+      "eyebrow": "Γενικό συνεργείο · Υγραεριοκίνηση · Ηλιούπολη",
+      "cta": {
+        "label": "Κλείστε ραντεβού",
+        "link": "/contacts/#booking"
+      },
+      "tab": "AutoGas Tsoumbaras",
+      "focus": "30% 30%",
+      "title": "Υγραέριο.\nΜηχανική.\n**Ακρίβεια.**",
+      "image": "/uploads/Slide02.jpg",
+      "lead": "Από το γενικό service και τη διάγνωση μέχρι την εξειδικευμένη τοποθέτηση υγραερίου και την προετοιμασία για ΚΤΕΟ — φροντίζουμε το αυτοκίνητό σας σαν να ήταν δικό μας!"
     },
     {
-      "tab": "Εγκατάσταση LPG",
-      "eyebrow": "Υπηρεσία 01 · Εγκατάσταση υγραερίου",
-      "title": "Κόψτε το κόστος\nκαυσίμου\n**στο μισό.**",
-      "lead": "Επώνυμα συστήματα τελευταίας γενιάς (STAG, Landirenzo, Lovato, BRC κ.ά.) για κινητήρες άμεσου και έμμεσου ψεκασμού — με ρύθμιση ακριβείας στον δρόμο.",
-      "image": "/uploads/autogas_tsoumbaras_150.jpg",
-      "grayscale": true,
-      "focus": "50% 50%",
-      "cta": {
-        "label": "Εγκατάσταση LPG",
-        "link": "/car-services/egkatastasi-lpg-ygraerio-ilioupoli/"
-      },
       "cta2": {
         "label": "Ζητήστε προσφορά",
         "link": "/contacts/?service=egkatastasi-lpg-ygraerio-ilioupoli#booking"
       },
+      "grayscale": true,
       "chips": [
         {
           "value": "έως 50%",
@@ -63,24 +53,24 @@
           "value": "100%",
           "label": "εγγύηση"
         }
-      ]
+      ],
+      "eyebrow": "Υπηρεσία 01 · Εγκατάσταση υγραερίου",
+      "cta": {
+        "label": "Εγκατάσταση LPG",
+        "link": "/car-services/egkatastasi-lpg-ygraerio-ilioupoli/"
+      },
+      "tab": "Εγκατάσταση LPG",
+      "focus": "50% 50%",
+      "title": "Κόψτε το κόστος\nκαυσίμου\n**στο μισό.**",
+      "image": "/uploads/autogas_tsoumbaras_150.jpg",
+      "lead": "Επώνυμα συστήματα τελευταίας γενιάς (STAG, Landirenzo, Lovato, BRC κ.ά.) για κινητήρες άμεσου και έμμεσου ψεκασμού — με ρύθμιση ακριβείας στον δρόμο."
     },
     {
-      "tab": "Αλλαγή δεξαμενής",
-      "eyebrow": "Υπηρεσία 03 · Δεξαμενή 10ετίας",
-      "title": "Λήγει η\nδεξαμενή σας;\n**Αυθημερόν.**",
-      "lead": "Πιστοποιημένη αντικατάσταση σε 2–4 ώρες, έλεγχος στεγανότητας και όλα τα έγγραφα έτοιμα για το ΚΤΕΟ.",
-      "image": "/uploads/allagi-dexamenis-lpg.jpg",
-      "grayscale": false,
-      "focus": "50% 60%",
-      "cta": {
-        "label": "Αλλαγή δεξαμενής",
-        "link": "/car-services/allagi-dexamenis-lpg/"
-      },
       "cta2": {
         "label": "Κλείστε ραντεβού",
         "link": "/contacts/?service=allagi-dexamenis-lpg#booking"
       },
+      "grayscale": false,
       "chips": [
         {
           "value": "2–4 ώρες",
@@ -94,24 +84,24 @@
           "value": "Αυθημερόν",
           "label": "παράδοση"
         }
-      ]
+      ],
+      "eyebrow": "Υπηρεσία 03 · Δεξαμενή 10ετίας",
+      "cta": {
+        "label": "Αλλαγή δεξαμενής",
+        "link": "/car-services/allagi-dexamenis-lpg/"
+      },
+      "tab": "Αλλαγή δεξαμενής",
+      "focus": "50% 60%",
+      "title": "Λήγει η\nδεξαμενή σας;\n**Αυθημερόν.**",
+      "image": "/uploads/allagi-dexamenis-lpg.jpg",
+      "lead": "Πιστοποιημένη αντικατάσταση σε 2–4 ώρες, έλεγχος στεγανότητας και όλα τα έγγραφα έτοιμα για το ΚΤΕΟ."
     },
     {
-      "tab": "Service LPG",
-      "eyebrow": "Υπηρεσία 02 · Συντήρηση υγραερίου",
-      "title": "Service LPG\nκάθε\n**15.000 km.**",
-      "lead": "Αλλαγή φίλτρων υγρής και αέριας φάσης, καθαρισμός μπεκ και έλεγχος χαρτογράφησης — για έως 10% χαμηλότερη κατανάλωση.",
-      "image": "/uploads/autogas-service-tsoumbaras_1600.jpg",
-      "grayscale": false,
-      "focus": "70% 30%",
-      "cta": {
-        "label": "Service LPG",
-        "link": "/car-services/service-systimaton-lpg-ilioupoli/"
-      },
       "cta2": {
         "label": "Κλείστε ραντεβού",
         "link": "/contacts/?service=service-systimaton-lpg-ilioupoli#booking"
       },
+      "grayscale": false,
       "chips": [
         {
           "value": "−10%",
@@ -125,24 +115,24 @@
           "value": "Χωρίς",
           "label": "«ρεταρίσματα»"
         }
-      ]
+      ],
+      "eyebrow": "Υπηρεσία 02 · Συντήρηση υγραερίου",
+      "cta": {
+        "label": "Service LPG",
+        "link": "/car-services/service-systimaton-lpg-ilioupoli/"
+      },
+      "tab": "Service LPG",
+      "focus": "70% 30%",
+      "title": "Service LPG\nκάθε\n**15.000 km.**",
+      "image": "/uploads/autogas-service-tsoumbaras_1600.jpg",
+      "lead": "Αλλαγή φίλτρων υγρής και αέριας φάσης, καθαρισμός μπεκ και έλεγχος χαρτογράφησης — για έως 10% χαμηλότερη κατανάλωση."
     },
     {
-      "tab": "Γενικό συνεργείο",
-      "eyebrow": "Υπηρεσίες 04–07 · Μηχανολογικά & διάγνωση",
-      "title": "Ανάβει το\n**Check Engine;**",
-      "lead": "Διαγνωστικός έλεγχος, service λαδιών και φρένων, A/C και σύνθετες επισκευές κινητήρα — για κάθε μάρκα αυτοκινήτου.",
-      "image": "/uploads/Heroimage01.jpg",
-      "grayscale": false,
-      "focus": "45% 30%",
-      "cta": {
-        "label": "Διαγνωστικός έλεγχος",
-        "link": "/car-services/diagvostikos-elegxos-autokinitou-ilioupoli/"
-      },
       "cta2": {
         "label": "Όλες οι υπηρεσίες",
         "link": "/services/"
       },
+      "grayscale": false,
       "chips": [
         {
           "value": "OBD",
@@ -156,7 +146,17 @@
           "value": "A/C",
           "label": "φρέον & απολύμανση"
         }
-      ]
+      ],
+      "eyebrow": "Υπηρεσίες 04–07 · Μηχανολογικά & διάγνωση",
+      "cta": {
+        "label": "Διαγνωστικός έλεγχος",
+        "link": "/car-services/diagvostikos-elegxos-autokinitou-ilioupoli/"
+      },
+      "tab": "Γενικό συνεργείο",
+      "focus": "45% 30%",
+      "title": "Ανάβει το\n**Check Engine;**",
+      "image": "/uploads/Heroimage01.jpg",
+      "lead": "Διαγνωστικός έλεγχος, service λαδιών και φρένων, A/C και σύνθετες επισκευές κινητήρα — για κάθε μάρκα αυτοκινήτου."
     }
   ],
   "intro": {
@@ -178,15 +178,15 @@
     "text": "Συνδυάζοντας πολυετή τεχνική εμπειρία με τον πιο σύγχρονο εξοπλισμό, καλύπτουμε κάθε ανάγκη — από την υγραεριοκίνηση έως τη συνολική μηχανολογική υποστήριξη."
   },
   "calculator": {
+    "kmPerMonth": 1500,
+    "lpgPrice": 0.95,
+    "installCost": 1000,
     "eyebrow": "Υπολογιστής οικονομίας",
-    "title": "Πόσα κερδίζετε\nμε το υγραέριο;",
     "text": "Μετακινήστε τους δείκτες σύμφωνα με τη χρήση του αυτοκινήτου σας. Ο υπολογισμός λαμβάνει υπόψη την ελαφρώς αυξημένη κατανάλωση LPG σε σχέση με τη βενζίνη.",
     "note": "* Ενδεικτικές τιμές καυσίμων και κόστους εγκατάστασης. Για ακριβή προσφορά για το δικό σας όχημα, επικοινωνήστε μαζί μας.",
-    "kmPerMonth": 1500,
-    "consumption": 8,
+    "title": "Πόσα κερδίζετε\nμε το υγραέριο;",
     "petrolPrice": 1.85,
-    "lpgPrice": 0.95,
-    "installCost": 1000
+    "consumption": 8
   },
   "tank": {
     "eyebrow": "Αλλαγή δεξαμενής 10ετίας",
