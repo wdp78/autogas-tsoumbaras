@@ -54,6 +54,11 @@ dist/             ← το τελικό site (αυτό ανεβαίνει στο
 3. Σύνδεση χρηστών του CMS: αλλαγή του `backend` στο `static/admin/config.yml` (GitHub OAuth ή Netlify Identity/Git Gateway).
 4. Σύνδεση του domain autogastsoumbaras.gr και 301 redirects όπου χρειάζεται (τα URLs είναι ήδη ίδια με το σημερινό site).
 
+## Δημοσίευση
+
+- GitHub: `wdp78/autogas-tsoumbaras` (branch `main`) — συνδεδεμένο με το Vercel project `autogas-tsoumbaras`.
+- Κάθε push στο `main` (ή «Δημοσίευση» από το CMS) χτίζει και ανεβάζει αυτόματα το site.
+
 ## Ενεργοποίηση CMS & φόρμας στο Vercel
 
 Ο κώδικας είναι έτοιμος (`api/auth.js`, `api/callback.js`, `api/booking.js`). Χρειάζονται μόνο ρυθμίσεις:
