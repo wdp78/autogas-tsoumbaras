@@ -4,6 +4,17 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "www.autogastsoumbaras.gr" }],
+      "destination": "https://autogastsoumbaras.gr/:path",
+      "permanent": true
+    },
+    { "source": "/wp-admin/:path*", "destination": "/admin/", "permanent": true },
+    { "source": "/wp-login.php", "destination": "/admin/", "permanent": true },
+    { "source": "/feed/:path*", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/img/(.*)",
