@@ -80,7 +80,13 @@ dist/             ← το τελικό site (αυτό ανεβαίνει στο
 4. Repository: `wdp78/autogas-tsoumbaras` (ορισμένο στο `static/admin/config.yml`).
 5. Οι συντάκτες χρειάζονται λογαριασμό GitHub με πρόσβαση στο repository.
 
-## Εκκρεμότητες πριν το live
-- Η φόρμα ραντεβού είναι demo (δεν στέλνει) — χρειάζεται υπηρεσία φορμών (π.χ. Netlify Forms) ή email endpoint.
+## Κατάσταση (live)
+- Domain: <https://autogastsoumbaras.gr> (DNS στο Cloudflare → Vercel, DNS only). Το `www` κάνει 308 στο κύριο domain.
+- CMS: <https://autogastsoumbaras.gr/admin/> (GitHub OAuth App με callback `https://autogastsoumbaras.gr/api/callback/`).
+- Φόρμα ραντεβού: Resend, domain επαληθευμένο, αποστολέας `site@autogastsoumbaras.gr` (`BOOKING_FROM`).
+
+## Εκκρεμότητες
+- Το MX του domain δείχνει στο `mail.autogastsoumbaras.gr`, που δεν υπάρχει στο DNS — έλεγχος αν χρησιμοποιείται email @autogastsoumbaras.gr.
+- Υποβολή `sitemap.xml` στο Google Search Console.
 - Τιμές υπολογιστή LPG: ενδεικτικές — επιβεβαίωση από την επιχείρηση (αλλάζουν από το CMS).
 - Cookie banner / Google Analytics.
