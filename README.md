@@ -74,8 +74,8 @@ dist/             ← το τελικό site (αυτό ανεβαίνει στο
 **CMS online (GitHub)**
 1. Ιδιωτικό repository στο GitHub με τα περιεχόμενα του `New-Site/` και σύνδεσή του στο Vercel project (*Settings → Git*).
 2. GitHub → *Settings → Developer settings → OAuth Apps → New*:
-   - Homepage URL: `https://autogas-tsoumbaras.vercel.app`
-   - Authorization callback URL: `https://autogas-tsoumbaras.vercel.app/api/callback/`
+   - Homepage URL: `https://autogastsoumbaras.gr`
+   - Authorization callback URL: `https://autogastsoumbaras.gr/api/callback/`
 3. Vercel env vars: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (Sensitive).
 4. Repository: `wdp78/autogas-tsoumbaras` (ορισμένο στο `static/admin/config.yml`).
 5. Οι συντάκτες χρειάζονται λογαριασμό GitHub με πρόσβαση στο repository.

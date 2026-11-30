@@ -6,7 +6,7 @@ backend:
   name: github
   repo: wdp78/autogas-tsoumbaras
   branch: main
-  base_url: https://autogas-tsoumbaras.vercel.app   # where /api/auth lives (change when the domain moves)
+  base_url: https://autogastsoumbaras.gr   # where /api/auth lives (must match the GitHub OAuth app callback host)
   auth_endpoint: api/auth/
   commit_messages:
     create: "CMS: νέο {{collection}} «{{slug}}»"
