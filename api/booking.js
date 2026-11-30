@@ -46,6 +46,10 @@ export default async function handler(req, res) {
       }),
     });
     if (!r.ok) { console.error('resend', r.status, await r.text()); return res.status(502).json({ ok: false, error: 'send-failed' }); }
+    const sent = await r.json().catch(() => ({}));
+    // log the Resend id + masked recipients so a delivery can be looked up in the Resend dashboard
+    const mask = a => a.replace(/^(.{2})[^@]*(@.*)$/, '$1***$2');
+    console.log('booking sent', { resendId: sent.id, to: to.split(',').map(s => mask(s.trim())) });
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error(e);
